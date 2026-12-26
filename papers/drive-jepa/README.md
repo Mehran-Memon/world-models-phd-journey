@@ -52,8 +52,8 @@ The published breakdown is taken from the Drive-JEPA ViT-L row in the [WA-JEPA p
 
 - Setting: perception-based agent, NAVSIM v2, `train_test_split=navtest`, `agent.config.latent=False`
 - Command: see below
-- Commit: to be added
-- Checkpoint: `drive_jepa_perception_based_agent_vitl_v2.ckpt` (SHA-256 to be added)
+- Commit: `548bb8215e3aae18e162a0f12f1ba83b4d3eb57e`
+- Checkpoint: `drive_jepa_perception_based_agent_vitl_v2.ckpt` (SHA-256: `740335c800e248598949c2f3c70700da79fe52f5fdc282b887d08fe112d30d05`)
 - Hardware and time: one RTX 4090; 1 hour 44 minutes, 23 December 2026
 - Output: 12,146 of 12,146 scenes valid; the per-scene CSV is kept locally
 
