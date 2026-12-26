@@ -1,0 +1,17 @@
+# Data, weights and papers stay out: they are large and have their own licences
+data/
+datasets/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.pdf
+# Secrets and local settings
+.env
+*.key
+# Python
+__pycache__/
+.venv/
+.ipynb_checkpoints/
