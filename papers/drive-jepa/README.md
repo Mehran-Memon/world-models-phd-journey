@@ -27,7 +27,7 @@ Pretrain a video encoder on driving footage by predicting hidden features instea
 | Benchmark | Metric | Published | Mine |
 |---|---|---|---|
 | NAVSIM v1 | PDMS | 93.3 | |
-| NAVSIM v2 (navtest, 12,146 scenes) | EPDMS | 87.8 | 87.79 |
+| NAVSIM v2 (navtest, 12,146 scenes) | EPDMS\* | 87.8 | 87.79 |
 
 NAVSIM scores a planned trajectory with a simulator, but the planner's choices don't change what it sees next. It is not a full closed-loop test.
 
@@ -44,18 +44,33 @@ NAVSIM scores a planned trajectory with a simulator, but the planner's choices d
 | Lane keeping | 97.6 | 97.59 |
 | History comfort | 97.9 | 97.86 |
 | Extended comfort | 84.8 | 84.75 |
-| EPDMS | 87.8 | 87.79 |
+| EPDMS\* | 87.8 | 87.79 |
 
 The published breakdown is taken from the Drive-JEPA ViT-L row in the [WA-JEPA paper](https://arxiv.org/abs/2608.20974), which labels this score EPDMS\*: the version computed by the earlier evaluator, before the human-reference filter reaches the final score. Compare it only with other EPDMS\* values.
 
 ## What I ran
 
 - Setting: perception-based agent, NAVSIM v2, `train_test_split=navtest`, `agent.config.latent=False`
-- Command:
-- Commit:
+- Command: see below
+- Commit: to be added
 - Checkpoint: `drive_jepa_perception_based_agent_vitl_v2.ckpt` (SHA-256 to be added)
 - Hardware and time: one RTX 4090; 1 hour 44 minutes, 23 December 2026
-- Output file:
+- Output: 12,146 of 12,146 scenes valid; the per-scene CSV is kept locally
+
+```bash
+python3 -u navsim/planning/script/run_pdm_score_sequential.py \
+  train_test_split=navtest \
+  navsim_log_path="$OPENSCENE_DATA_ROOT/navsim_logs/test" \
+  sensor_blobs_path="$OPENSCENE_DATA_ROOT/sensor_blobs/test/test" \
+  agent=drive_jepa_perception_based_agent \
+  agent.config.latent=False \
+  worker=single_machine_thread_pool \
+  worker.max_workers=1 \
+  worker.use_process_pool=false \
+  agent.checkpoint_path="$NAVSIM_EXP_ROOT/Drive-JEPA-cache/drive_jepa_perception_based_agent_vitl_v2.ckpt" \
+  metric_cache_path="$NAVSIM_EXP_ROOT/Drive-JEPA-cache/metric_cache_v2" \
+  experiment_name=drive_jepa_full_navtest
+```
 
 To summarise the output and list the worst scenes:
 
